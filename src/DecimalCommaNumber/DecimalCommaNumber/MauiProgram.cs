@@ -11,23 +11,17 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
-            .ConfigureMauiHandlers(handlers =>
+            .ConfigureMauiHandlers(_ =>
             {
                 // Remove this mapper to reveal the issue!
                 EntryHandler.Mapper.AppendToMapping("CultureDecimal", (handler, view) =>
                 {
                     if (view.Keyboard != Keyboard.Numeric)
+                    {
                         return;
-
-                    var editText = handler.PlatformView;
-
-                    // Accept both '.' and ',' so the decimal key is never silently
-                    // swallowed by the default locale-derived KeyListener.
-                    editText.KeyListener = new DecimalKeyListener();
-
-                    // Normalize whichever separator was typed into the one that is
-                    // correct for the current culture.
-                    editText.AddTextChangedListener(new DecimalSeparatorTextWatcher(editText));
+                    }
+                
+                    handler.PlatformView.KeyListener = new DecimalKeyListener();
                 });
             })
             .ConfigureFonts(fonts =>
