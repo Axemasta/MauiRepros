@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace PrismAndroidBackButtonRepro.Pages;
 
-public partial class MainPage : ContentPage
+public partial class MoviesListPage : ContentPage
 {
-    public MainPage()
+    public MoviesListPage()
     {
         InitializeComponent();
     }

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="PrismAndroidBackButtonRepro.Pages.MovieDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:PrismAndroidBackButtonRepro.ViewModels"
+    Title="{Binding Movie.Title}"
+    x:DataType="vm:MovieDetailsViewModel">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding CloseCommand}" Text="Close" />
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Border
+                HorizontalOptions="Center"
+                Padding="0"
+                StrokeShape="RoundRectangle 16">
+                <Image
+                    Aspect="AspectFill"
+                    HeightRequest="360"
+                    Source="{Binding Movie.ThumbnailUrl}"
+                    WidthRequest="240" />
+            </Border>
+            <Label
+                FontAttributes="Bold"
+                FontSize="26"
+                HorizontalTextAlignment="Center"
+                Text="{Binding Movie.Title}" />
+            <Label
+                FontSize="16"
+                HorizontalTextAlignment="Center"
+                Text="{Binding Movie.ReleaseDate, StringFormat='Released {0:d MMMM yyyy}'}" />
+            <Label
+                FontSize="16"
+                HorizontalTextAlignment="Center"
+                Text="{Binding Movie.Genre}" />
+            <Label
+                FontSize="16"
+                HorizontalTextAlignment="Center"
+                Text="{Binding Movie.Director, StringFormat='Directed by {0}'}" />
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalTextAlignment="Center"
+                Text="{Binding Movie.RatingDisplay}"
+                TextColor="{StaticResource Accent}" />
+            <Button
+                BackgroundColor="{StaticResource Primary}"
+                Command="{Binding ReviewCommand}"
+                CornerRadius="24"
+                FontAttributes="Bold"
+                HeightRequest="48"
+                Text="Leave a review"
+                TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

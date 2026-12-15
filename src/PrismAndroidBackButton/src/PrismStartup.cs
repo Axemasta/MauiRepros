@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using PrismAndroidBackButtonRepro.Abstractions;
 using PrismAndroidBackButtonRepro.Pages;
+using PrismAndroidBackButtonRepro.Services;
 using PrismAndroidBackButtonRepro.ViewModels;
 
 namespace PrismAndroidBackButtonRepro;
@@ -15,12 +17,15 @@ internal static class PrismStartup
             })
             .CreateWindow(nav => nav.CreateBuilder()
                 .AddNavigationPage()
-                .AddSegment<MainViewModel>());
+                .AddSegment<MoviesListViewModel>());
     }
 
     private static void RegisterTypes(IContainerRegistry containerRegistry)
     {
-        containerRegistry.RegisterForNavigation<MainPage, MainViewModel>();
+        containerRegistry.RegisterSingleton<IMoviesService, MoviesService>();
+        containerRegistry.RegisterForNavigation<MoviesListPage, MoviesListViewModel>();
+        containerRegistry.RegisterForNavigation<MovieDetailsPage, MovieDetailsViewModel>();
+        containerRegistry.RegisterForNavigation<ReviewPage, ReviewViewModel>();
     }
     
     private static void GlobalNavigationHandler(NavigationRequestContext context, IContainerProvider container)
