@@ -43,8 +43,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
-    <PackageReference Include="Prism.DryIoc.Maui" Version="9.0.537" />
-    <PackageReference Include="Prism.Maui.Rx" Version="9.0.537" />
+    <PackageReference Include="Prism.DryIoc.Maui" Version="10.0.255-pre" />
+    <PackageReference Include="Prism.Maui.Rx" Version="10.0.255-pre" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)"/>
   </ItemGroup>
 
